@@ -1,0 +1,10 @@
+node_modules
+.devcontainer
+
+.git
+.gitignore
+
+Dockerfile
+client.http
+README.md
+.env.*

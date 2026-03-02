@@ -1,0 +1,26 @@
+Pasos realizados para resolver el reto 1:
+
+    1. Ejecutar: "docker network create mongodb-network" para "Crear una red Docker para la comunicación".
+    2. Evaluar la imagen de mongo a usar de: https://hub.docker.com/_/mongo
+        - Para mi caso elijí la ultima version que lleve el tag "latest", es la "8.2"
+    3. Ejecutar: "docker volume create mongo-volume" para crear un volumen persistente.
+    4. Ejecutar: "docker run -d --name mongo-db --network mongodb-network -v mongo-volume:/data/db -p 27017:27017 mongo:8.2" para
+        descargar la imagen y correr el contendor de mongodb vinculado al volumen y red creados previamente.
+    5. Validar que se esta ejecutando el contendor y puedo conectarme utilizando MongoDb for VSCode
+    6. Abrir terminal posicionandome en el directorio "../01-contenedores\lemoncode-challenge\node-stack\backend"
+    7. Ejecutar "npm install" para instalar todas las dependencias del proyecto.
+    8. Ejecutar "npm start" para levantar la aplicacion"
+    9. Agregar algunas clase mediante curl: 
+        "curl -X POST http://localhost:5000/api/classes -H "Content-Type: application/json" -d '{ "name": "Linux", "instructor": "Juan Perez", "level": "Basic" }'"
+        "curl -X POST http://localhost:5000/api/classes -H "Content-Type: application/json" -d '{ "name": "Linux2", "instructor": "Juan Perez", "level": "Advanced" }'"
+        "curl -X POST http://localhost:5000/api/classes -H "Content-Type: application/json" -d '{ "name": "Linux3", "instructor": "Juan Perez", "level": "Professional" }'"
+    10. Listar clases mediante curl "curl -X GET http://localhost:5000/api/classes" para validar que se ha agreado correctamente.
+    11. Detener el contenedor de MongoDB y volver a arrancar para comprobar la persistencia de los datos.
+    12. Utilizar RestClient para cargar más clases y luego listarlas.
+
+
+
+
+
+
+

@@ -1,0 +1,44 @@
+volumes:
+  mongo-volume:
+
+networks:
+  mongodb-network:
+    driver: bridge
+
+services:
+
+  mongo-db:
+    image: mongo:8.2
+    container_name: mongo-db
+    env_file:
+      - .env
+    volumes:
+      - mongo-volume:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - mongodb-network
+
+  backend:
+    build: ../reto2/backend
+    container_name: backend
+    env_file:
+      - ../reto2/backend/.env
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo-db
+    networks:
+      - mongodb-network
+
+  frontend:
+    build: ../reto3/frontend
+    container_name: frontend
+    env_file:
+      - ../reto3/frontend/.env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - mongodb-network

@@ -1,0 +1,21 @@
+Pasos realizados para resolver el reto 2:
+    
+    ** Escenario desde reto 2 **
+    1. Ejecutar: "docker network create mongodb-network" para "Crear una red Docker para la comunicación".
+    2. Evaluar la imagen de mongo a usar de: https://hub.docker.com/_/mongo
+        - Para mi caso elijí la ultima version que lleve el tag "latest", es la "8.2"
+    3. Ejecutar: "docker volume create mongo-volume" para crear un volumen persistente.
+    4. Ejecutar "docker run -d --name mongo-db --network mongodb-network -e MONGO_INITDB_ROOT_USERNAME=lemonAdmin -e MONGO_INITDB_ROOT_PASSWORD=lemonPassword -v mongo-volume:/data/db -p 27017:27017 mongo:8.2"
+        para definir usuario root y contraseña; y correr el contendor de mongodb vinculado al volumen y red creados previamente.  
+    5. Evaluar la imagen base de node a usar en el dockerfile, hub: https://hub.docker.com/_/node
+        - Para mi caso elijí la más alpine reciente "25-alpine"
+    6. Crear el Dockerfile para crear la imagen del backend y guardarlo en el directorio root del backend.
+    7. Crear dockerignore
+    8. Renombrar el fichero ".env.template" a ".env"
+    9. Modificar el contenido deñ fichero ".env" para que apunte al contendor de mongo cambiando la variable DATABASE_URL a
+        "DATABASE_URL=mongodb://lemonAdmin:lemonPassword@mongo-db:27017/?authSource=admin"
+    10. Ejecutar el comando "docker build -t node-backend ." para crear la imagen del contendor.
+    11. Ejecutar el comando "docker run -d --name backend --network mongodb-network --env-file .env -p 5000:5000 node-backend" para
+        crear el contenedor en la misma red que mongodb y utilizando el fichero ".env" actualizado en el paso anterior.
+
+
